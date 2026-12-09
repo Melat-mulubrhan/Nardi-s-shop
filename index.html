@@ -1,0 +1,185 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nardi's — Premium Ethiopian Luxury Brand</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <nav class="topnav">
+    <div class="logo">NARDI'S</div>
+    <ul class="nav-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Order</a></li>
+      <li><a href="https://wa.me/251930495557" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+ 
+  <section class="hero">
+    <canvas id="canvas3d"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow">✦ Premium Ethiopian Luxury Brand</p>
+      <h1 class="hero-title">Where Style<br /><span>Meets Elegance</span></h1>
+      <p class="hero-sub">Discover Nardi's a unique collection crafted for those who dare to stand apart. Luxury redefined.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Explore Collection</a>
+        <a href="#contact" class="btn-outline">Order Now</a>
+      </div>
+    </div>
+  </section>
+ 
+  <div class="ticker">
+    <div class="ticker-inner" id="tickerInner"></div>
+  </div>
+
+ 
+  <section id="products" class="section-container">
+    <p class="section-label">Our Collection</p>
+    <h2 class="section-title">Exclusive Nardi's Pieces</h2>
+    <p class="section-sub">Every item is handpicked for quality, uniqueness, and style that commands attention.</p>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+ 
+  <div class="features-ticker">
+    <div class="features-inner" id="featuresInner"></div>
+  </div>
+ 
+  <section id="about" class="section-container about-section">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Born in Ethiopia.<br />Built for the World.</h2>
+    <p class="about-text">
+      It started with a simple realization: finding authentic, high-quality cosmetics in Ethiopia shouldn't feel like a treasure hunt. Like so many of you, I knew the frustration of running out of a favorite product, the uncertainty of buying from unfamiliar sources, and the endless search for something that actually works. That frustration became fuel, and Nardis was born.
+
+We don't just sell products we curate an experience. Every item in our collection is chosen with intention, from the nourishing formulas of Cantu and Mielle to the science backed serums of The Ordinary, the timeless elegance of CeraVe, and the captivating notes of fragrances like 9PM and Victoria. We travel the world to bring the best to your doorstep, because we believe that distance shouldn't determine access to excellence.
+
+But Nardi's is more than a beauty shop. It's a promise. A promise that you'll always find authenticity here no fakes, no shortcuts, no compromises. It's a promise that we'll treat your needs like our own, offering honest advice and personalized recommendations because we genuinely care. It's a commitment to community, to elevating the standard of beauty in Ethiopia, and to proving that luxury can be both accessible and real.
+
+Every order is packed with care, delivered with speed, and backed by a team that lives and breathes the same beauty struggles you do. Because we're not just building a brand we're building trust. One product, one customer, one story at a time.
+    </p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number">500+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat-card"><div class="stat-number">50+</div><div class="stat-label">Unique Products</div></div>
+      <div class="stat-card"><div class="stat-number">3+</div><div class="stat-label">Years of Excellence</div></div>
+    </div>
+  </section>
+ 
+  <section id="contact" class="section-container contact-wrapper">
+    <p class="section-label">Place Your Order</p>
+    <h2 class="section-title">Ready to Order?</h2>
+    <p class="section-sub">Fill out the form below or contact us directly on WhatsApp. We respond within minutes.</p>
+    <div class="contact-section">
+
+      <!-- ORDER FORM -->
+      <div class="order-form" id="orderForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fname" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+251 ..." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email (optional)</label>
+            <input type="email" id="femail" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label>City / Location</label>
+            <input type="text" id="fcity" placeholder="Dire Dawa, Addis Ababa..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Select Product</label>
+          <select id="fproduct">
+            <option value="">— Choose a product —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="fqty" placeholder="1" min="1" value="1" />
+        </div>
+        <div class="form-group">
+          <label>Special Notes</label>
+          <textarea id="fnotes" placeholder="Size, color, special requests, delivery instructions..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitOrder()">✦ Place My Order</button>
+        <a class="whatsapp-btn" href="https://wa.me/251930495557" target="_blank" rel="noopener">
+          <!-- WhatsApp SVG icon (inline) -->
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Chat on WhatsApp — 0930 495 557
+        </a>
+      </div>
+
+      <!-- ORDER SUCCESS STATE -->
+      <div id="orderSuccess">
+        <div class="success-emoji">✅</div>
+        <h3 class="success-title">Order Received!</h3>
+        <p class="success-sub">Thank you! We will contact you shortly via WhatsApp or phone to confirm your order and arrange delivery.</p>
+        <a class="whatsapp-btn" href="https://wa.me/251930495557" target="_blank" rel="noopener" style="max-width:320px;margin:0 auto;">
+          <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Follow up on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </section>
+ 
+  <footer>
+    <div class="footer-logo">NARDI'S</div>
+    <p>Premium Ethiopian Luxury Brand</p>
+    <ul class="footer-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Order</a></li>
+      <li><a href="https://wa.me/251930495557" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+    <p>📍 Ethiopia &nbsp;·&nbsp; 📞 0930 495 557</p>
+    <p style="margin-top:1rem;font-size:.75rem;opacity:.4;">© 2025 Nardis. All rights reserved.</p>
+  </footer>
+
+ 
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" style="font-size:2rem;">🛒<br /><span style="font-size:1rem;display:block;margin-top:.5rem;color:var(--muted);">Your cart is empty</span></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-total-val" id="cartTotal">ETB 0</span>
+      </div>
+      <button class="checkout-btn" onclick="goToOrder()">Proceed to Order →</button>
+    </div>
+  </div>
+ 
+  <div class="success-toast" id="toast">✓ Added to cart!</div>
+ 
+  <div class="bottom-nav">
+    <div class="bottom-nav-scroll" id="bottomNav"></div>
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<h1>All Orders</h1>
+<div id="orders"></div>
+
+<script>
+fetch("http://localhost:3000/orders")
+.then(res => res.json())
+.then(data => {
+  const box = document.getElementById("orders");
+
+  data.forEach(order => {
+    box.innerHTML += `
+      <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+        <p><b>Name:</b> ${order.name}</p>
+        <p><b>Phone:</b> ${order.phone}</p>
+        <p><b>Product:</b> ${order.product}</p>
+        <p><b>Qty:</b> ${order.qty}</p>
+        <p><b>City:</b> ${order.city}</p>
+        <p><b>Notes:</b> ${order.notes}</p>
+      </div>
+    `;
+  });
+});
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nardis Admin</title>
+</head>
+<body>
+
+<h1>📦 All Orders</h1>
+
+<button onclick="loadOrders()">Refresh</button>
+
+<div id="orders"></div>
+
+<script>
+function loadOrders() {
+  fetch("http://localhost:3000/orders")
+    .then(res => res.json())
+    .then(data => {
+      const box = document.getElementById("orders");
+
+      if (data.length === 0) {
+        box.innerHTML = "<p>No orders yet</p>";
+        return;
+      }
+
+      box.innerHTML = data.map(o => `
+        <div style="border:1px solid #ccc; margin:10px; padding:10px;">
+          <p><b>Name:</b> ${o.name}</p>
+          <p><b>Phone:</b> ${o.phone}</p>
+          <p><b>Product:</b> ${o.product}</p>
+          <p><b>Qty:</b> ${o.qty}</p>
+          <p><b>City:</b> ${o.city}</p>
+          <p><b>Notes:</b> ${o.notes}</p>
+          <p><b>Date:</b> ${new Date(o.date).toLocaleString()}</p>
+        </div>
+      `).join("");
+    });
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>
