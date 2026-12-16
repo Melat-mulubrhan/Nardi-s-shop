@@ -1,6 +1,8 @@
-# Nardi-s-shop
-A personal online shopping website project for Nardi's Shop, featuring a clean storefront design, product presentation, and customer friendly shopping experience. Built to practice frontend web development and create a simple online presence for a shop.
+ # Nardi's Shop
 
+A simple and modern online shopping website featuring product displays, a shopping cart, and a customer-friendly ordering experience.
 
-#live demo
- https://nardi-s-shop-2sct.vercel.app
+## Live Demo
+https://nardi-s-shop-2sct.vercel.app/
+
+ 
