@@ -3,4 +3,4 @@ A personal online shopping website project for Nardi's Shop, featuring a clean s
 
 
 #live demo
-https://nardi-s-shop.vercel.app
+ https://nardi-s-shop-2sct.vercel.app
